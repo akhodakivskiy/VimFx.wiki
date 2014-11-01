@@ -1,5 +1,3 @@
-# How to compile VimFX _develop branch_ Firefox Add-on (.xpi) under Windows
-
 ## What you need:
 1. VimFX files
 2. node.js + npm
