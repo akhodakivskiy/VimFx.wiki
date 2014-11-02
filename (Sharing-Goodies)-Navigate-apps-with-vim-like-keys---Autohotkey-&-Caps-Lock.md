@@ -1,0 +1,13 @@
+Hello!
+Recently I found this cool script for Autohotkey:  
+__[Geeky vim-like text navigation everywhere in Windows](http://pavelchikulaev.wordpress.com/2012/04/02/geeky-vim-like-text-navigation-everywhere-in-windows/)__ _by Pavel Chikulaev_
+
+__Usage example:__  
+Enter some url in Firefox and then select item from dropdown menu of suggestions by pressing `Caps Lock` and using `j` and `k` to navigate. Pretty cool stuff! And it works everywhere.  
+Say, you are editing text in vim or in any editor you like and instead of going to `Insert mode` you just press `Caps Lock` to make small movement and continue editing.  
+I can use it even in Firefox by typing this text.
+
+I hope it will be helpful to someone.  
+_TheGreenhabi_
+
+P.S. To make script conform to vim's _hjkl_ you need to edit it, but it's very easy.
