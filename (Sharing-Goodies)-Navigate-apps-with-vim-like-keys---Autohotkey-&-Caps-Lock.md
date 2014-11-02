@@ -10,4 +10,17 @@ I can use it even in Firefox by typing this text.
 I hope it will be helpful to someone.  
 _TheGreenhabi_
 
-P.S. To make script conform to vim's _hjkl_ you need to edit it, but it's very easy.
+P.S. To make script conform to vim's `hjkl` you need to edit it, but it's very easy.
+You need to change this lines
+
+    HotKey, *h, MyPgUp,  %enable%
+    HotKey, *i, MyUp,    %enable%
+    HotKey, *j, MyLeft,  %enable%
+    HotKey, *k, MyDown,  %enable%
+    
+to
+
+    HotKey, *h, MyLeft,  %enable%
+    HotKey, *i, MyEmpty, %enable%
+    HotKey, *j, MyDown,  %enable%
+    HotKey, *k, MyUp,    %enable%
