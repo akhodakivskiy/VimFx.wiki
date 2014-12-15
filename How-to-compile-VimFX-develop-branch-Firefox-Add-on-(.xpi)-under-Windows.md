@@ -1,40 +1,38 @@
 ## What you need:
 1. VimFX files
 2. node.js + npm
-3. coffee-script
+3. gulp
 4. zip archivator
 
 ### Step 1: VimFx Files
 Navigate to [VimFx develop branch](https://github.com/akhodakivskiy/VimFx/tree/develop)  
 Press __Download ZIP__
 
-Unzip to any place that you will find comfortable to navigate to with Command Promt.
+Unzip to any place that you will be comfortable to navigate to with Command Promt.
 
-### Steps 2-3: easy way if you don't have node.js installed
-Install __[Chocolatey](http://chocolatey.org/)__. It's windows package manager.  
+### Steps 2-3: easy way if you don't have node.js installed  
+Install __[Chocolatey](http://chocolatey.org/)__. It's a package manager for Windows.
 
 
 Open Command Promt with Admin rights  
-Press `Command + X` and then `A` for choice
+In Windows 8 you can do this by pressing `Command + X` and then `A` for choice  
 
-To install __[NodeJS + NPM](http://chocolatey.org/packages/nodejs)__  
-Enter:
-`choco install nodejs`  
-  
-Then for __coffee-script__ enter  
-`npm install -g coffee-script`  
-This will install coffee-script globally
+To install __[NodeJS + NPM](http://chocolatey.org/packages/nodejs)__  enter:
+`choco install nodejs`
 
-### Step 4: translating coffee script files to javascript
-Navigate to root folder of VimFX using Command Promt  
-Then enter `C:\ProgramData\chocolatey\lib\nodejs.commandline.0.10.33\tools\coffee.cmd -cb .`
+Then install __gulp__ be entering
+`npm install -g gulp`
 
-### Step 5: make xpi file
-Go to VimFX/extension folder and zip all files there. Not folder, but contents of it. Rename your .zip archive to .xpi Icon should change to Firefox-like
+### Step 4: build extension (xpi) with gulp
+Navigate to root folder of VimFX using Command Promt
+Then enter `C:\ProgramData\chocolatey\lib\nodejs.commandline.0.10.33\tools\gulp.cmd xpi`  
+_**Note**: node.js version can change. Be sure to update command according to it. Command above is actual as of December 15, 2014_
 
-### Step 6: install extension
+### Step 5: install extension
+After gulp finished it's work, go to your VimFX directory and then `build` folder. There you can find your VimFX.xpi  
 Double click. Firefox will launch and install VimFx add-on.
-  
+
 ***
 
-_This tutorial wouldn't be possible without immense guide and help from [lydell](https://github.com/lydell). Thanks!_
+_This tutorial wouldn't be possible without immense guide and help from [lydell](https://github.com/lydell). Thanks!_  
+Also be sure to check [CONTRIBUTING.md](https://github.com/akhodakivskiy/VimFx/blob/develop/CONTRIBUTING.md) file. There you can find a lot of useful information.
