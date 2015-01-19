@@ -23,8 +23,10 @@ To install __[NodeJS + NPM](http://chocolatey.org/packages/nodejs)__  enter:
 Then install __gulp__ be entering
 `npm install -g gulp`
 
-### Step 4: build extension (xpi) with gulp
-Navigate to root folder of VimFX using Command Promt
+### Step 4: install dependencies and build extension (xpi) with gulp
+Navigate to root folder of VimFX using Command Promt  
+Enter `npm install`. Wait until job is finished.  
+
 Then enter `C:\ProgramData\chocolatey\lib\nodejs.commandline.0.10.33\tools\gulp.cmd xpi`  
 _**Note**: node.js version can change. Be sure to update command according to it. Command above is actual as of December 15, 2014_
 
