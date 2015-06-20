@@ -1,5 +1,9 @@
 Please share useful custom commands here!
 
+See [documentation/config-file.md] for how to use this.
+
+[documentation/config-file.md]: https://github.com/akhodakivskiy/VimFx/blob/develop/documentation/config-file.md
+
 ### Open new tab and focus Search Bar
 
 ```js
