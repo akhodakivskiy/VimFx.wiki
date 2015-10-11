@@ -1,5 +1,7 @@
+This guide might be slightly out of date. You should probably look at the [tools documentation](https://github.com/akhodakivskiy/VimFx/blob/develop/documentation/tools.md) as well.
+
 ## What you need:
-1. VimFX files
+1. VimFx files
 2. node.js + npm
 3. gulp
 4. zip archivator
@@ -10,7 +12,7 @@ Press __Download ZIP__
 
 Unzip to any place that you will be comfortable to navigate to with Command Promt.
 
-### Steps 2-3: easy way if you don't have node.js installed  
+### Steps 2-3: easy way if you don't have Node.js installed  
 Install __[Chocolatey](http://chocolatey.org/)__. It's a package manager for Windows.
 
 
