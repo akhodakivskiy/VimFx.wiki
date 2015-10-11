@@ -35,8 +35,3 @@ _**Note**: node.js version can change. Be sure to update command according to it
 ### Step 5: install extension
 After gulp finished it's work, go to your VimFX directory and then `build` folder. There you can find your VimFX.xpi  
 Double click. Firefox will launch and install VimFX add-on.
-
-***
-
-_This tutorial wouldn't be possible without immense guide and help from [lydell](https://github.com/lydell). Thanks!_  
-Also be sure to check [CONTRIBUTING.md](https://github.com/akhodakivskiy/VimFx/blob/develop/CONTRIBUTING.md) file. There you can find a lot of useful information.
