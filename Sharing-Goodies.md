@@ -1,5 +1,8 @@
-Hello!
-Recently I found this cool script for Autohotkey:  
+Feel free to share things that aren’t strictly related to VimFx but that you think many VimFx users might be interested in here!
+
+## Navigate apps with vim like keys Autohotkey & Caps Lock
+
+I found this cool script for Autohotkey:  
 __[Geeky vim-like text navigation everywhere in Windows](http://pavelchikulaev.wordpress.com/2012/04/02/geeky-vim-like-text-navigation-everywhere-in-windows/)__ _by Pavel Chikulaev_
 
 __Usage example:__  
