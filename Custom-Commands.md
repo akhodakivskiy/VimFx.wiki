@@ -37,3 +37,16 @@ vimfx.addCommand({
   commands.focus_search_bar.run(args)
 })
 ```
+
+### Zoom
+
+```js
+vimfx.addCommand({
+  name: 'zoom_in',
+  description: 'Zoom in',
+}, ({vim}) => {
+  vim.window.FullZoom.enlarge()
+})
+```
+
+You can also replace `enlarge` with `reduce` to zoom out, and with `reset` to reset to 100%.
