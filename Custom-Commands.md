@@ -65,6 +65,20 @@ vimfx.addCommand({
 
 You can also replace `enlarge` with `reduce` to zoom out, and with `reset` to reset to 100%.
 
+### Bookmark page
+
+```js
+vimfx.addCommand({
+  name: 'bookmark_page',
+  description: 'Bookmark page',
+}, ({vim}) => {
+  let {window} = vim
+  window.PlacesCommandHook.bookmarkCurrentPage(true, window.PlacesUtils.bookmarksMenuFolderId)
+})
+```
+
+The above is equivalent to the Firefox default shortcut `<c-d>`.
+
 ### Web console
 
 ```js
