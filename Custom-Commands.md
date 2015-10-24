@@ -64,3 +64,20 @@ vimfx.addCommand({
 ```
 
 You can also replace `enlarge` with `reduce` to zoom out, and with `reset` to reset to 100%.
+
+### Web console
+
+```js
+vimfx.addCommand({
+  name: 'web_console',
+  description: 'Web console',
+}, ({vim}) => {
+  vim.window.gDevToolsBrowser.selectToolCommand(vim.window.gBrowser, 'webconsole')
+})
+```
+
+The above is equivalent to the Firefox default shortcut `<c-K>`. Alternatively, you can use the following to toggle the developer tools instead:
+
+```js
+vim.window.gDevToolsBrowser.toggleToolboxCommand(vim.window.gBrowser)
+```
