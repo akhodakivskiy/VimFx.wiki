@@ -11,12 +11,12 @@ Note that this requires that new tabs are focused (opened in the foreground)! (T
 ```js
 let {commands} = vimfx.modes.normal
 vimfx.addCommand({
-  name: 'open_tab_text_to_current',
+  name: 'open_tab_next_to_current',
   description: 'New tab next to current',
   category: 'tabs',
   order: commands.tab_new.order + 1,
 }, (args) => {
-  let {gBrowser} = args.vim.rootWindow
+  let {gBrowser} = args.vim.window
   let newTabPosition = gBrowser.selectedTab._tPos + 1
   commands.tab_new.run(args)
   gBrowser.moveTabTo(gBrowser.selectedTab, newTabPosition)
