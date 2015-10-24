@@ -2,7 +2,21 @@ Please share useful custom commands here!
 
 See [documentation/config-file.md] for how to use this.
 
+Tip: Here’s a way to find how many built-in Firefox commands are implemented:
+
+1. Go to [about:config] and make sure that `devtools.chrome.enabled` is set to `true`.
+2. Open the [browser console].
+3. Run the following code:
+
+   ```js
+   Array.map(document.querySelectorAll('command'), command => `${command.id}: ${command.getAttribute('oncommand')}`).join('\n')
+   ```
+
+   That prints a list of command names and the code they use.
+
 [documentation/config-file.md]: https://github.com/akhodakivskiy/VimFx/blob/develop/documentation/config-file.md
+[about:config]: http://kb.mozillazine.org/About:config
+[browser console]: https://developer.mozilla.org/en-US/docs/Tools/Browser_Console
 
 ### New tab next to current
 
