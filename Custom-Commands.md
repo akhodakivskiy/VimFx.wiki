@@ -98,6 +98,27 @@ You may also want to read more about [handy location bar features].
 
 [handy location bar features]: https://github.com/akhodakivskiy/VimFx/blob/develop/documentation/handy-standard-firefox-features.md#the-address-bar
 
+### Open a specific URL
+
+```js
+vimfx.addCommand({
+  name: 'goto_downloads',
+  description: 'Downloads',
+}, ({vim}) => {
+  vim.window.gBrowser.loadURI('about:downloads')
+})
+```
+
+Replace `loadURI` with `loadOneTab` to open in a new tab instead.
+
+Here are some URLs you might find interesting (they should be self-explanatory):
+
+- `about:downloads`
+- `about:preferences`
+- `about:addons`
+
+Like `about:` pages? Go to `about:about` to list them all!
+
 ### Web console
 
 ```js
