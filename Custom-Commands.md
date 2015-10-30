@@ -119,6 +119,33 @@ Here are some URLs you might find interesting (they should be self-explanatory):
 
 Like `about:` pages? Go to `about:about` to list them all!
 
+### Search for the selected text
+
+```js
+vimfx.addCommand({
+  name: 'search_selected_text',
+  description: 'Search for the selected text'
+}, ({vim}) => {
+  let {messageManager} = vim.window.gBrowser.selectedBrowser
+  let callback = ({data: {selection}}) => {
+    messageManager.removeMessageListener('VimFx-custom:selection', callback)
+    let inTab = true // Change to `false` if you’d like to search in current tab.
+    vim.window.BrowserSearch.loadSearch(selection, inTab)
+  }
+  messageManager.addMessageListener('VimFx-custom:selection', callback)
+  messageManager.sendAsyncMessage('VimFx-custom:getSelection')
+})
+```
+
+Frame script code:
+
+```js
+addMessageListener('VimFx-custom:getSelection', ({data: {exampleValue}}) => {
+  let selection = content.getSelection().toString()
+  sendAsyncMessage('VimFx-custom:selection', {selection})
+})
+```
+
 ### Web console
 
 ```js
