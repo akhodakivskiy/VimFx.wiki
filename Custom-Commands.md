@@ -30,10 +30,13 @@ vimfx.addCommand({
   category: 'tabs',
   order: commands.tab_new.order + 1,
 }, (args) => {
-  let {gBrowser} = args.vim.window
+  let {vim} = args
+  let {gBrowser} = vim.window
   let newTabPosition = gBrowser.selectedTab._tPos + 1
   commands.tab_new.run(args)
-  gBrowser.moveTabTo(gBrowser.selectedTab, newTabPosition)
+  vim.window.setTimeout(() => {
+    gBrowser.moveTabTo(gBrowser.selectedTab, newTabPosition)
+  }, 0)
 })
 ```
 
