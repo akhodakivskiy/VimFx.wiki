@@ -36,7 +36,7 @@ of different things you can do.
 
 - Improve performance!
 
-[documentation]: https://github.com/akhodakivskiy/VimFx/tree/develop/documentation
+[documentation]: https://github.com/akhodakivskiy/VimFx/tree/master/documentation
 [custom commands]: Custom-Commands
 [integration]: Other-Add-ons-that-integrate-with-VimFx
 [web console]: https://developer.mozilla.org/en-US/docs/Tools/Web_Console
