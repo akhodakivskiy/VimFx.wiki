@@ -14,7 +14,7 @@ Tip: Here’s a way to find how many built-in Firefox commands are implemented:
 
    That prints a list of command names and the code they use.
 
-[documentation/config-file.md]: https://github.com/akhodakivskiy/VimFx/blob/develop/documentation/config-file.md
+[documentation/config-file.md]: https://github.com/akhodakivskiy/VimFx/blob/master/documentation/config-file.md
 [about:config]: http://kb.mozillazine.org/About:config
 [browser console]: https://developer.mozilla.org/en-US/docs/Tools/Browser_Console
 
@@ -99,7 +99,7 @@ vimfx.addCommand({
 
 You may also want to read more about [handy location bar features].
 
-[handy location bar features]: https://github.com/akhodakivskiy/VimFx/blob/develop/documentation/handy-standard-firefox-features.md#the-address-bar
+[handy location bar features]: https://github.com/akhodakivskiy/VimFx/blob/master/documentation/handy-standard-firefox-features.md#the-address-bar
 
 ### Open a specific URL
 
