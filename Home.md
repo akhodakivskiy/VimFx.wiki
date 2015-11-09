@@ -7,4 +7,4 @@ Be sure to check out the [custom commands] section and the [documentation].
 All text and code in this wiki is in the public domain.
 
 [custom commands]: Custom-Commands
-[documentation]: https://github.com/akhodakivskiy/VimFx/tree/develop/documentation
+[documentation]: https://github.com/akhodakivskiy/VimFx/tree/master/documentation
