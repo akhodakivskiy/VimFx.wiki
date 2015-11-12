@@ -27,3 +27,16 @@ to
     HotKey, *i, MyEmpty, %enable%
     HotKey, *j, MyDown,  %enable%
     HotKey, *k, MyUp,    %enable%
+
+## LabelControl: Hit-a-hint for Windows applications
+
+While we're at it: DonationCoder's [Skrommel](http://www.donationcoder.com/Software/Skrommel/) built a nifty little tool called **[LabelControl](http://www.donationcoder.com/Software/Skrommel/#LabelControl)** with AutoHotkey a few years ago (unfortunately). Pressing `Ctrl` shows numbered hints for (mostly) all clickable items in windows GUI apps. 
+
+![Here's how LabelControl looks in action](http://i.imgur.com/TVV4WUc.gif?1)
+
+Little drawback: It's a little outdated, dunno how much of it is still working on Win8/10. Doesn't seem to be working with .NET-Applications for example. But then again: Skrommel released the source, feel free to hack it. You might, for example, find these two forum topics helpful:
+
+- [LabelControl shouldn't activate on AltGr key press](http://www.donationcoder.com/forum/index.php?topic=40730.msg381606#msg381606)
+- [LabelControl and Internet Explorer (9+) crashes](http://www.donationcoder.com/forum/index.php?topic=40730.msg381606#msg381606)
+
+-- @knobhead
