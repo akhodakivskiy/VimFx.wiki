@@ -33,6 +33,7 @@ to
 While we're at it: DonationCoder's [Skrommel](http://www.donationcoder.com/Software/Skrommel/) built a nifty little tool called **[LabelControl](http://www.donationcoder.com/Software/Skrommel/#LabelControl)** with AutoHotkey a few years ago (unfortunately). Pressing `Ctrl` shows numbered hints for (mostly) all clickable items in windows GUI apps. 
 
 ![Here's how LabelControl looks in action](http://i.imgur.com/TVV4WUc.gif?1)
+http://i.imgur.com/TVV4WUc.gif?1
 
 Little drawback: It's a little outdated, dunno how much of it is still working on Win8/10. Doesn't seem to be working with .NET-Applications for example. But then again: Skrommel released the source, feel free to hack it. You might, for example, find these two forum topics helpful:
 
