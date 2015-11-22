@@ -2,4 +2,4 @@ Feel free to share your [config file] here! It often helps looking at somebody e
 
 - [@lydell’s config](https://github.com/lydell/dotfiles/blob/master/.vimfx/vimfx.js)
 
-[config file]: https://github.com/akhodakivskiy/VimFx/blob/develop/documentation/config-file.md
+[config file]: https://github.com/akhodakivskiy/VimFx/blob/master/documentation/config-file.md
