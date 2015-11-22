@@ -19,7 +19,7 @@ of different things you can do.
 
 - Translate VimFx into your language, or improve the current translation!
 
-- Share your VimFx config file!
+- [Share your VimFx config file][share config]!
 
 - Create a custom command and [share it][custom commands]!
 
@@ -38,5 +38,6 @@ of different things you can do.
 
 [documentation]: https://github.com/akhodakivskiy/VimFx/tree/master/documentation
 [custom commands]: Custom-Commands
+[share config]: Share-your-config-file
 [integration]: Other-Add-ons-that-integrate-with-VimFx
 [web console]: https://developer.mozilla.org/en-US/docs/Tools/Web_Console
