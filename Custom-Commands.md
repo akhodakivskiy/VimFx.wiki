@@ -149,6 +149,34 @@ addMessageListener('VimFx-custom:getSelection', ({data: {exampleValue}}) => {
 })
 ```
 
+### Blacklist domain using a prompt
+
+```js
+let {commands} = vimfx.modes.normal
+vimfx.addCommand({
+  name: 'blacklist',
+  description: 'Blacklist domain'
+}, args => {
+  let {vim} = args
+  let {window} = vim
+  let promptService = Cc['@mozilla.org/embedcomp/prompt-service;1']
+    .getService(Components.interfaces.nsIPromptService);
+  let location = new window.URL(window.gBrowser.selectedBrowser.currentURI.spec)
+  let domain = location.host || location.href
+  let outValue = {value: `*${domain}*`}
+  let ok = promptService.prompt(
+    vim.window,
+    'Blacklist domain',
+    'Add the following to the blacklist:',
+    outValue, null, {}
+  )
+  if (ok) {
+    vimfx.set('black_list', `${vimfx.get('black_list')} ${outValue.value}`)
+    commands.reload.run(args)
+  }
+})
+```
+
 ### Web console
 
 ```js
