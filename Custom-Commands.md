@@ -131,21 +131,21 @@ vimfx.addCommand({
 }, ({vim}) => {
   let {messageManager} = vim.window.gBrowser.selectedBrowser
   let callback = ({data: {selection}}) => {
-    messageManager.removeMessageListener('VimFx-custom:selection', callback)
+    messageManager.removeMessageListener('VimFx-config:selection', callback)
     let inTab = true // Change to `false` if you’d like to search in current tab.
     vim.window.BrowserSearch.loadSearch(selection, inTab)
   }
-  messageManager.addMessageListener('VimFx-custom:selection', callback)
-  messageManager.sendAsyncMessage('VimFx-custom:getSelection')
+  messageManager.addMessageListener('VimFx-config:selection', callback)
+  messageManager.sendAsyncMessage('VimFx-config:getSelection')
 })
 ```
 
 Frame script code:
 
 ```js
-addMessageListener('VimFx-custom:getSelection', ({data: {exampleValue}}) => {
+addMessageListener('VimFx-config:getSelection', ({data: {exampleValue}}) => {
   let selection = content.getSelection().toString()
-  sendAsyncMessage('VimFx-custom:selection', {selection})
+  sendAsyncMessage('VimFx-config:selection', {selection})
 })
 ```
 
