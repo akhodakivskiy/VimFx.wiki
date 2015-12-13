@@ -8,6 +8,8 @@ gtk-key-theme-name=Emacs
 ```
 Despite the `Emacs` name, these keybindings are not very related to `Emacs`; in fact, some of them do not even exist in Emacs.  Rather, they appear in things which use `readline`, like your terminal emulator, so are quite familiar to keyboard lovers.
 
+**N.B.** `ctrl + a` will not do 'Select All' anymore; it will go to the beginning of the line.  Use `ctrl + /` instead.
+
 ## Navigate apps with vim like keys Autohotkey & Caps Lock
 
 I found this cool script for Autohotkey:  
