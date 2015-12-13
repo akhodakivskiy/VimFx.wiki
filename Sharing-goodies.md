@@ -1,5 +1,13 @@
 Feel free to share things that aren’t strictly related to VimFx but that you think many VimFx users might be interested in here!
 
+## `readline`-like keybindings in text fields within GTK apps
+
+If would would like to have `readline`-like keybindings (i.e. `ctrl + w` do delete word backward, `ctrl + u` to clear line, etc.) when editing text in GTK apps (also for navigation in tree views), then add the following to your `~/.gtkrc-2.0` and `$XDG_CONFIG_HOME/gtk-3.0/settings.ini`:
+```ini
+gtk-key-theme-name=Emacs
+```
+Despite the `Emacs` name, these keybindings are not very related to `Emacs`; in fact, some of them do not even exist in Emacs.  Rather, they appear in things which use `readline`, like your terminal emulator, so are quite familiar to keyboard lovers.
+
 ## Navigate apps with vim like keys Autohotkey & Caps Lock
 
 I found this cool script for Autohotkey:  
