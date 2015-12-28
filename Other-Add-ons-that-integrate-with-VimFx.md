@@ -5,4 +5,3 @@ Currently, there are no known add-ons that do this. Please adds links to such ad
 ### Wishlist
 
 - Integration with [Fastest Search](https://addons.mozilla.org/firefox/addon/fastest-search/).
-- Integration with [NoScript](https://addons.mozilla.org/firefox/addon/noscript/).
