@@ -193,3 +193,16 @@ The above is equivalent to the Firefox default shortcut `<c-K>`. Alternatively, 
 ```js
 vim.window.gDevToolsBrowser.toggleToolboxCommand(vim.window.gBrowser)
 ```
+
+### Click the [NoScript] button
+
+```js
+vimfx.addCommand({
+  name: 'noscript_click_toolbar_button',
+  description: 'NoScript',
+}, ({vim}) => {
+  vim.window.document.getElementById('noscript-tbb').click()
+})
+```
+
+[NoScript]: https://addons.mozilla.org/firefox/addon/noscript/
