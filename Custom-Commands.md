@@ -206,3 +206,93 @@ vimfx.addCommand({
 ```
 
 [NoScript]: https://addons.mozilla.org/firefox/addon/noscript/
+
+### Play a link with an external media player
+
+config.js:
+```js
+const Cc = Components.classes;
+const Ci = Components.interfaces;
+
+const mpv_path = "/usr/bin/mpv"
+const mpv_options = "--video-unscaled=yes --ytdl-raw-options=format=best"
+
+vimfx.addCommand({
+    name: 'play_with_mpv',
+    description: 'Play the focused link with MPV'
+}, function(args) {
+    var {messageManager} = args.vim.browser
+    var callback = ({data: {href}}) => {
+        messageManager.removeMessageListener('VimFx-config:currentHref', callback)
+        console.log('href', href)
+
+        var url = href;
+
+        var file = Cc["@mozilla.org/file/local;1"].createInstance(Ci.nsIFile);
+        file.initWithPath(mpv_path);
+
+        // create an nsIProcess
+        var process = Cc["@mozilla.org/process/util;1"].createInstance(Ci.nsIProcess);
+        process.init(file);
+
+        var args = mpv_options.split(" ");
+
+        // Checks if running on Youtube
+        if (url.indexOf("youtube.com") > -1) { // url is Youtube link
+
+            // Parses url params to an object returning object like:
+            // {"v":"g04s2u30NfQ","index":"3","list":"PL58H4uS5fMRzmMC_SfMelnCoHgB8COa5r"}
+            var qs = (function(a) {
+                if (a == "") return {};
+                var b = {};
+                for (var i = 0; i < a.length; ++i) {
+                    var p = a[i].split('=', 2);
+                    if (p.length == 1)
+                        b[p[0]] = "";
+                    else
+                        b[p[0]] = decodeURIComponent(p[1].replace(/\+/g, " "));
+                }
+                return b;
+            })(url.substr(1).split('&'));
+
+            if (qs["list"] && qs["index"]) { // we have the playlist and the video index
+
+                // args could be: ["--video-unscaled=yes","--ytdl-raw-options=format=best"]
+                // so checking for ytdl-raw-options
+                var ytdlRawOptionsIndex = -1;
+                for (var i = 0; i < args.length; i++) {
+                    if (args[i].indexOf("ytdl-raw-options") > -1) {
+                        ytdlRawOptionsIndex = i;
+                        break;
+                    };
+                };
+
+                // Change ytdl-raw-options or add it to args if not exist
+                if (ytdlRawOptionsIndex > -1) {
+                    args[ytdlRawOptionsIndex] += ",yes-playlist=,playlist-start=" + qs["index"];
+                } else {
+                    args.push("--ytdl-raw-options=yes-playlist=,playlist-start=" + qs["index"]);
+                };
+            };
+        };
+
+        console.log("Args are:", args)
+        args.push(url);
+
+        // process.run(false, args, args.length);
+        process.runAsync(args, args.length);
+    }
+    messageManager.addMessageListener('VimFx-config:currentHref', callback)
+    messageManager.sendAsyncMessage('VimFx-config:getCurrentHref')
+})
+
+vimfx.set('custom.mode.normal.play_with_mpv', 'M')
+```
+frame.js:
+```js
+addMessageListener('VimFx-config:getCurrentHref', () => {
+  let {href} = content.document.activeElement
+  sendAsyncMessage('VimFx-config:currentHref', {href})
+})
+```
+Sorry for hairy code :)
