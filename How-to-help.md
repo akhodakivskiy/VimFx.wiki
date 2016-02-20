@@ -23,8 +23,6 @@ of different things you can do.
 
 - Create a custom command and [share it][custom commands]!
 
-- [Integrate another add-on with VimFx][integration]!
-
 - Fix bugs!
 
 - Implement new features!
@@ -39,5 +37,4 @@ of different things you can do.
 [documentation]: https://github.com/akhodakivskiy/VimFx/tree/master/documentation
 [custom commands]: Custom-Commands
 [share config]: Share-your-config-file
-[integration]: Other-Add-ons-that-integrate-with-VimFx
 [web console]: https://developer.mozilla.org/en-US/docs/Tools/Web_Console
