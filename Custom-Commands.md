@@ -36,9 +36,13 @@ vimfx.addCommand({
   commands.tab_new.run(args)
   vim.window.setTimeout(() => {
     gBrowser.moveTabTo(gBrowser.selectedTab, newTabPosition)
-  }, 0)
+  }, 0) // <-- See note below
 })
 ```
+
+Note: If you use [Tree Style Tab] you might have to increase the timeout (`0` in the above code) to something like `40`.
+
+[Tree Style Tab]: https://addons.mozilla.org/firefox/addon/tree-style-tab/
 
 ### Open new tab and focus Search Bar
 
