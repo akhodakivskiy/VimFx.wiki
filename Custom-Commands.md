@@ -198,6 +198,56 @@ The above is equivalent to the Firefox default shortcut `<c-K>`. Alternatively, 
 vim.window.gDevToolsBrowser.toggleToolboxCommand(vim.window.gBrowser)
 ```
 
+### Move tab to index
+
+This command moves the current tab before tab number _count._
+
+```js
+vimfx.addCommand({
+  name: 'tab_move_to_index',
+  description: 'Move tab to index',
+  category: 'tabs',
+  order: commands.tab_move_forward.order + 1,
+}, ({vim, count}) => {
+  if (count === undefined) {
+    vim.notify('Provide a count')
+    return
+  }
+  let {window} = vim
+  window.setTimeout(() => {
+    let {selectedTab} = window.gBrowser
+    if (selectedTab.pinned) {
+      vim.notify('Run from a non-pinned tab')
+      return
+    }
+    let newPosition = window.gBrowser._numPinnedTabs + count - 1
+    window.gBrowser.moveTabTo(selectedTab, newPosition)
+  }, 0)
+})
+```
+
+Tip: Add the following to [custom styling] to make it easier to work out which number to type. It turns the tab close buttons into numbers until you hover the tab:
+
+```css
+#TabsToolbar {
+  counter-reset: tabs-counter;
+}
+
+.tab-close-button:not([pinned]) {
+  visibility: hidden;
+  display: block;
+  color: inherit;
+  counter-increment: tabs-counter;
+
+  &::before {
+    content: counter(tabs-counter);
+    visibility: visible;
+    font-weight: normal;
+    font-style: normal;
+  }
+}
+```
+
 ### Click the [NoScript] button
 
 ```js
