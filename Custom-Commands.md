@@ -248,6 +248,22 @@ Tip: Add the following to [custom styling] to make it easier to work out which n
 }
 ```
 
+### Close tabs to the left
+
+```js
+let {commands} = vimfx.modes.normal
+vimfx.addCommand({
+  name: 'tab_close_to_start',
+  description: 'Close tabs to the left',
+  category: 'tabs',
+  order: commands.tab_close_to_end.order + 1,
+}, ({vim}) => {
+  let {gBrowser} = vim.window
+  Array.slice(gBrowser.tabs, gBrowser._numPinnedTabs, gBrowser.selectedTab._tPos)
+    .forEach(tab => gBrowser.removeTab(tab))
+})
+```
+
 ### Click the [NoScript] button
 
 ```js
