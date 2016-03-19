@@ -18,32 +18,6 @@ Tip: Here’s a way to find how many built-in Firefox commands are implemented:
 [about:config]: http://kb.mozillazine.org/About:config
 [browser console]: https://developer.mozilla.org/en-US/docs/Tools/Browser_Console
 
-### New tab next to current
-
-Note that this requires that new tabs are focused (opened in the foreground)! (They do so by default.)
-
-```js
-let {commands} = vimfx.modes.normal
-vimfx.addCommand({
-  name: 'open_tab_next_to_current',
-  description: 'New tab next to current',
-  category: 'tabs',
-  order: commands.tab_new.order + 1,
-}, (args) => {
-  let {vim} = args
-  let {gBrowser} = vim.window
-  let newTabPosition = gBrowser.selectedTab._tPos + 1
-  commands.tab_new.run(args)
-  vim.window.setTimeout(() => {
-    gBrowser.moveTabTo(gBrowser.selectedTab, newTabPosition)
-  }, 0) // <-- See note below
-})
-```
-
-Note: If you use [Tree Style Tab] you might have to increase the timeout (`0` in the above code) to something like `40`.
-
-[Tree Style Tab]: https://addons.mozilla.org/firefox/addon/tree-style-tab/
-
 ### Open new tab and focus Search Bar
 
 ```js
