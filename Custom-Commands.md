@@ -200,6 +200,8 @@ vimfx.addCommand({
 
 Tip: Add the following to [custom styling] to make it easier to work out which number to type. It turns the tab close buttons into numbers until you hover the tab:
 
+[custom styling]: https://github.com/akhodakivskiy/VimFx/blob/master/documentation/styling.md
+
 ```css
 #TabsToolbar {
   counter-reset: tabs-counter;
