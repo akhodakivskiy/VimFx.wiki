@@ -125,6 +125,28 @@ vimfx.listen('getSelection', (data, callback) => {
 })
 ```
 
+### Open a link in a new private window using hint markers
+
+```js
+let {commands} = vimfx.modes.normal
+vimfx.addCommand({
+  name: 'follow_in_private_window',
+  category: 'browsing',
+  order: commands.follow_in_window.order + 1,
+  description: 'Follow link in a new private window',
+}, (args) => {
+  let {vim} = args
+  commands.follow.run(Object.assign({}, args, {
+    callbackOverride({href}) {
+      if (href) {
+        vim.window.openLinkIn(href, 'window', {private: true})
+      }
+      return false
+    },
+  }))
+})
+```
+
 ### Blacklist domain using a prompt
 
 ```js
