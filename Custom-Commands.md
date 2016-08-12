@@ -348,3 +348,45 @@ vimfx.listen('getCurrentHref', (data, callback) => {
 ```
 
 Sorry for hairy code :)
+
+
+### Quick-access bookmark list
+
+Set up a quick-bookmark for every key, EG, "cr" => goto reddit.com.
+
+Edit the code to change your URL list.
+
+Note that "cc" here is a bookmarklet to remove all fixed elements from the page and so get rid of annoying headers, you can put pretty much any bookmarklet into a quick-mark if you want.
+
+```
+quickmarks = {
+    "M": "https://mail.google.com/",
+    "R": "http://www.reddit.com/r/truereddit",
+    "c": "javascript:(function(){ function walk(n, f) { f(n); n = n.firstChild; while (n) { walk(n, f); n = n.nextSibling; } } walk(document.body, function (n) { if(n.nodeType==1){ var s = window.getComputedStyle(n); var d = s.getPropertyValue('position'); if(d=='fixed'){ n.style.position='absolute'; } } }); })();",
+    "f": "https://www.facebook.com/",
+    "h": "http://news.ycombinator.com/",
+    "n": "https://theoldreader.com/",
+    "r": "http://www.reddit.com/",
+    "t": "https://www.tumblr.com/dashboard",
+    "y": "https://www.youtube.com/feed/subscriptions"
+}
+ 
+for(m in quickmarks){
+  var mm=m;
+	if(m.toLowerCase()!=m){
+	  mm="_"+m.toLowerCase();
+  }
+	var url = quickmarks[m];
+	(function(url) {
+		vimfx.addCommand({
+			name: 'quickmark_'+mm,
+			description: 'Goto Quick Mark '+m,
+		}, ({vim}) => {
+			vim.window.gBrowser.loadURI(url);
+		})
+	})(url);
+	vimfx.set("custom.mode.normal.quickmark_"+mm,"c"+m);
+}
+
+
+```
