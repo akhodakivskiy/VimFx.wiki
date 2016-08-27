@@ -136,7 +136,7 @@ vimfx.addCommand({
   description: 'Follow link in a new private window',
 }, (args) => {
   let {vim} = args
-  commands.follow.run(Object.assign({}, args, {
+  commands.follow_in_window.run(Object.assign({}, args, {
     callbackOverride({href}) {
       if (href) {
         vim.window.openLinkIn(href, 'window', {private: true})
