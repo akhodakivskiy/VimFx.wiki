@@ -125,56 +125,6 @@ vimfx.listen('getSelection', (data, callback) => {
 })
 ```
 
-### Open a link in a new private window using hint markers
-
-```js
-let {commands} = vimfx.modes.normal
-vimfx.addCommand({
-  name: 'follow_in_private_window',
-  category: 'browsing',
-  order: commands.follow_in_window.order + 1,
-  description: 'Follow link in a new private window',
-}, (args) => {
-  let {vim} = args
-  commands.follow_in_window.run(Object.assign({}, args, {
-    callbackOverride({href}) {
-      if (href) {
-        vim.window.openLinkIn(href, 'window', {private: true})
-      }
-      return false
-    },
-  }))
-})
-```
-
-### Blacklist domain using a prompt
-
-```js
-let {commands} = vimfx.modes.normal
-vimfx.addCommand({
-  name: 'blacklist',
-  description: 'Blacklist domain'
-}, args => {
-  let {vim} = args
-  let {window} = vim
-  let promptService = Components.classes['@mozilla.org/embedcomp/prompt-service;1']
-    .getService(Components.interfaces.nsIPromptService);
-  let location = new window.URL(window.gBrowser.selectedBrowser.currentURI.spec)
-  let domain = location.host || location.href
-  let outValue = {value: `*${domain}*`}
-  let ok = promptService.prompt(
-    vim.window,
-    'Blacklist domain',
-    'Add the following to the blacklist:',
-    outValue, null, {}
-  )
-  if (ok) {
-    vimfx.set('black_list', `${vimfx.get('black_list')} ${outValue.value}`)
-    commands.reload.run(args)
-  }
-})
-```
-
 ### Web console
 
 ```js
