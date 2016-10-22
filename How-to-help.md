@@ -34,7 +34,7 @@ of different things you can do.
 
 - Improve performance!
 
-[documentation]: https://github.com/akhodakivskiy/VimFx/tree/master/documentation
+[documentation]: https://github.com/akhodakivskiy/VimFx/tree/master/documentation#contents
 [custom commands]: Custom-Commands
 [share config]: Share-your-config-file
 [web console]: https://developer.mozilla.org/en-US/docs/Tools/Web_Console
