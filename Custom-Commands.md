@@ -60,7 +60,7 @@ vimfx.addCommand({
 
 The above is equivalent to the Firefox default shortcut `<c-d>`.
 
-### Search bookmarks
+### Search bookmarks / Search open tabs
 
 ```js
 let {commands} = vimfx.modes.normal
@@ -74,6 +74,8 @@ vimfx.addCommand({
   args.vim.window.gURLBar.value = '* '
 })
 ```
+
+Change the `*` on the second to last line to a `%` to search among open tabs instead of bookmarks.
 
 You may also want to read more about [handy location bar features].
 
