@@ -107,10 +107,9 @@ Like `about:` pages? Go to `about:about` to list them all!
 ```js
 vimfx.addCommand({
   name: 'search_selected_text',
-  description: 'Search for the selected text'
+  description: 'Search for the selected text',
 }, ({vim}) => {
   let {messageManager} = vim.window.gBrowser.selectedBrowser
-  let callback = ({data: {selection}}) => {
   vimfx.send(vim, 'getSelection', null, selection => {
     let inTab = true // Change to `false` if you’d like to search in current tab.
     vim.window.BrowserSearch.loadSearch(selection, inTab)
