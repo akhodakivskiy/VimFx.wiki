@@ -65,17 +65,20 @@ The above is equivalent to the Firefox default shortcut `<c-d>`.
 ```js
 let {commands} = vimfx.modes.normal
 vimfx.addCommand({
-  name: 'search_bookmarks',
-  description: 'Search bookmarks',
-  category: 'location',
+  name: 'search_tabs',
+  description: 'Search tabs',
+  category: 'tabs',
   order: commands.focus_location_bar.order + 1,
 }, (args) => {
+  let {vim} = args
+  let {gURLBar} = vim.window
+  gURLBar.value = ''
   commands.focus_location_bar.run(args)
-  args.vim.window.gURLBar.value = '* '
+  // Change the `*` on the text line to a `%` to search tabs instead of bookmarks.
+  gURLBar.value = '* '
+  gURLBar.onInput(new vim.window.KeyboardEvent('input'))
 })
 ```
-
-Change the `*` on the second to last line to a `%` to search among open tabs instead of bookmarks.
 
 You may also want to read more about [handy location bar features].
 
