@@ -105,6 +105,36 @@ Here are some URLs you might find interesting (they should be self-explanatory):
 
 Like `about:` pages? Go to `about:about` to list them all!
 
+### Increment/Decrement the last number in the URL
+
+```js
+let {commands} = vimfx.modes.normal
+vimfx.addCommand({
+  name: 'go_increment',
+  description: 'Increment the last number in the URL',
+  category: 'location',
+  order: commands.go_to_root.order + 1,
+}, ({vim, count = 1}) => {
+  let url = vim.browser.currentURI.spec
+  let newUrl = url.replace(/(\d+)(?=\D*$)/, match =>
+    Math.max(0, Number(match) + count)
+  )
+  if (newUrl === url) {
+    vim.notify('Cannot increment/decrement URL')
+  } else {
+    vim.window.gBrowser.loadURI(newUrl)
+  }
+})
+vimfx.addCommand({
+  name: 'go_decrement',
+  description: 'Decrement last number in the URL',
+  category: 'location',
+  order: commands.go_increment.order + 1,
+}, ({vim, count = 1}) => {
+  commands.go_increment.run({vim, count: -count})
+})
+```
+
 ### Search for the selected text
 
 ```js
