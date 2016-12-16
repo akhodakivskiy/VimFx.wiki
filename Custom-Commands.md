@@ -244,28 +244,40 @@ vimfx.addCommand({
 })
 ```
 
-### Close Window
+### Close window
 
 ```js
+let {commands} = vimfx.modes.normal
 vimfx.addCommand({
-  name: 'close_window',
-  description: 'Close Window',
+  name: 'window_close',
+  description: 'Close window',
+  order: commands.follow_in_private_window.order + 1,
 }, ({vim}) => {
-	if (vim.window.gBrowser.tabs.length > 1)
-	{
-		if (vim.window.confirm("There are multiple tabs open. Close anyway?")) { 
-			vim.window.close();
-		}
-	}else {
-		vim.window.close();
-	}
+  let {window} = vim
+  if (window.gBrowser.tabs.length > 1) {
+    if (window.confirm("There are multiple tabs open. Close anyway?")) { 
+      window.close()
+    }
+  } else {
+    vim.window.close()
+  }
 })
-vimfx.set('custom.mode.normal.close_window', 'q');
 ```
 
-Tip: Remove the "if" for the tabs count and only use the "vim.window.close();" line if you don't want the confirmation dialog.
+(Related: Issue [#402](https://github.com/akhodakivskiy/VimFx/issues/402/).)
 
-Please see the discussions [here](https://github.com/akhodakivskiy/VimFx/issues/493) and [here](https://github.com/akhodakivskiy/VimFx/issues/402) why VimFx does not include this shortcut in default configuration.
+### Minimize Window
+
+```js
+let {commands} = vimfx.modes.normal
+vimfx.addCommand({
+  name: 'window_minimize',
+  description: 'Minimize window',
+  order: commands.follow_in_private_window.order + 1,
+}, ({vim}) => {
+  vim.window.minimize()
+})
+```
 
 ### Click the [NoScript] button
 
@@ -279,17 +291,6 @@ vimfx.addCommand({
 ```
 
 [NoScript]: https://addons.mozilla.org/firefox/addon/noscript/
-
-### Minimize Window
-```js
-vimfx.addCommand({
-  name: 'minimize_window',
-  description: 'Minimize Window',
-}, ({vim}) => {
-	vim.window.minimize();
-})
-vimfx.set('custom.mode.normal.minimize_window', 'M');
-```
 
 ### Play a link with an external media player
 
