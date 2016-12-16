@@ -280,6 +280,17 @@ vimfx.addCommand({
 
 [NoScript]: https://addons.mozilla.org/firefox/addon/noscript/
 
+### Minimize Window
+```js
+vimfx.addCommand({
+  name: 'minimize_window',
+  description: 'Minimize Window',
+}, ({vim}) => {
+	vim.window.minimize();
+})
+vimfx.set('custom.mode.normal.minimize_window', 'M');
+```
+
 ### Play a link with an external media player
 
 ```js
