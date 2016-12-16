@@ -1,4 +1,4 @@
 Please share useful Firefox settings which relates or influence the VimFx settings and its handling.
 
 ### Keep Firefox open after closing last tab
-When using the [close tab ('x')](https://github.com/akhodakivskiy/VimFx/blob/master/documentation/commands.md#x) command for the last tab open in Firefox, the window is also closed in the default configuration. There is not setting in VimFx to change this behaviour. If you would like to keep Firefox open then you want to change the corresponding Firefox setting in the [about:config](https://support.mozilla.org/de/questions/1015675): Set "browser.tabs.closeWindowWithLastTab" to false.
+When using the [close tab ('x')](https://github.com/akhodakivskiy/VimFx/blob/master/documentation/commands.md#x) command for the last open tab in Firefox, the window is also closed in the default configuration. There is no setting in VimFx to change this behaviour. If you would like to keep Firefox open then you want to change the corresponding Firefox setting in the [about:config](https://support.mozilla.org/de/questions/1015675): Set "browser.tabs.closeWindowWithLastTab" to false.
