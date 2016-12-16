@@ -255,7 +255,7 @@ vimfx.addCommand({
 }, ({vim}) => {
   let {window} = vim
   if (window.gBrowser.tabs.length > 1) {
-    if (window.confirm("There are multiple tabs open. Close anyway?")) { 
+    if (window.confirm('There are multiple tabs open. Close anyway?')) { 
       window.close()
     }
   } else {
