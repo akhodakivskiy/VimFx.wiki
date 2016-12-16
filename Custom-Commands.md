@@ -244,6 +244,29 @@ vimfx.addCommand({
 })
 ```
 
+### Close Window
+
+```js
+vimfx.addCommand({
+  name: 'close_window',
+  description: 'Close Window',
+}, ({vim}) => {
+	if (vim.window.gBrowser.tabs.length > 1)
+	{
+		if (vim.window.confirm("There are multiple tabs open. Close anyway?")) { 
+			vim.window.close();
+		}
+	}else {
+		vim.window.close();
+	}
+})
+vimfx.set('custom.mode.normal.close_window', 'q');
+```
+
+Tip: Remove the "if" for the tabs count and only use the "vim.window.close();" line if you don't want the confirmation dialog.
+
+Please see the discussions [here](https://github.com/akhodakivskiy/VimFx/issues/493) and [here](https://github.com/akhodakivskiy/VimFx/issues/402) why VimFx does not include this shortcut in default configuration.
+
 ### Click the [NoScript] button
 
 ```js
