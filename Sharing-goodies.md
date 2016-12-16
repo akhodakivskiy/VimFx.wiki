@@ -2,7 +2,7 @@ Feel free to share things that aren’t strictly related to VimFx but that you t
 
 ## `readline`-like keybindings in text fields within GTK apps
 
-If would would like to have `readline`-like keybindings (i.e. `ctrl + w` to delete word backward, `ctrl + u` to clear line, etc.) when editing text in GTK apps (also for navigation in tree views), then add the following to your `~/.gtkrc-2.0` and `$XDG_CONFIG_HOME/gtk-3.0/settings.ini`:
+If you would like to have `readline`-like keybindings (i.e. `ctrl + w` to delete word backward, `ctrl + u` to clear line, etc.) when editing text in GTK apps (also for navigation in tree views), then add the following to your `~/.gtkrc-2.0` and `$XDG_CONFIG_HOME/gtk-3.0/settings.ini`:
 ```ini
 gtk-key-theme-name=Emacs
 ```
