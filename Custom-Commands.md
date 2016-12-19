@@ -259,7 +259,7 @@ vimfx.addCommand({
       window.close()
     }
   } else {
-    vim.window.close()
+      window.close()
   }
 })
 ```
