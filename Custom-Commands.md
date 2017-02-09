@@ -390,3 +390,31 @@ vimfx.addCommand({
     return true;
 });
 ```
+
+### Select Prev/Next Tab When Closing Tab
+The default VimFX behavior is to select the last focused tab when closing a tab. These commands will mimic behavior that exists in Vimperator where you can choose to select an adjacent tab on close, depending on `d` vs `D`. 
+
+_Note: The select previous tab will actually select the previous tab group. I'm sure this could be modified if that behavior is desired._
+```
+vimfx.addCommand({
+  name: 'close_tab_goto_prev_tab',
+  description: 'Closes the current tab and sets the selected tab to the one just before it.',
+}, ({vim}) => {
+  let gBrowser = vim.window.gBrowser
+  let prevTabIndex = gBrowser.tabContainer.selectedIndex - 1
+  gBrowser.removeCurrentTab()
+  gBrowser.selectTabAtIndex(prevTabIndex)
+})
+vimfx.set('custom.mode.normal.close_tab_goto_prev_tab', 'D')
+
+vimfx.addCommand({
+  name: 'close_tab_goto_next_tab',
+  description: 'Closes the current tab and sets the selected tab to the one just after it.',
+}, ({vim}) => {
+  let gBrowser = vim.window.gBrowser
+  let nextTabIndex = gBrowser.tabContainer.selectedIndex
+  gBrowser.removeCurrentTab()
+  gBrowser.selectTabAtIndex(nextTabIndex)
+})
+vimfx.set('custom.mode.normal.close_tab_goto_next_tab', 'd')
+```
