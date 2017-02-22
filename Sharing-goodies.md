@@ -23,6 +23,10 @@ I can use it even in Firefox by typing this text.
 I hope it will be helpful to someone.  
 _TheGreenhabi_
 
+You might be interested to know that a more comprehensive keyboard layout is available which does this and much more at the cost of more learning required. Checkout [Neo2](http://neo-layout.org/index_en.html). They also rearranged all the letter keys but you can disable this. Ref [qNeo2](https://github.com/ypid/dotfiles/tree/master/qNeo2).
+
+_ypid_
+
 P.S. To make script conform to vim's `hjkl` you need to edit it, but it's very easy.
 You need to change this lines
 
