@@ -10,5 +10,6 @@ Feel free to share your [config file] here! It often helps looking at somebody e
 - [@letientai299's config](https://github.com/letientai299/dotfiles/blob/master/config/vimfx)
 - [@polyzen's config](https://github.com/polyzen/dotfiles/tree/desktop/.config/vimfx)
 - [@dudelson's config](https://github.com/dudelson/dotfiles/blob/master/firefox/vimfx/config.js) (based on lydell's config)
+- [@hostsamurai's config](https://github.com/hostsamurai/dotfiles/tree/master/configs/.config/vimfx)
 
 [config file]: https://github.com/akhodakivskiy/VimFx/blob/master/documentation/config-file.md
