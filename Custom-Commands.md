@@ -326,7 +326,7 @@ vimfx.addCommand({
 const {classes: Cc, interfaces: Ci} = Components
 
 const mpv_path = '/usr/bin/mpv'
-const mpv_options = '--video-unscaled=yes --ytdl-raw-options=format=best'
+const mpv_options = '--video-unscaled=yes'
 
 vimfx.addCommand({
   name: 'play_with_mpv',
