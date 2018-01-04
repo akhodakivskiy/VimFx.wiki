@@ -31,7 +31,8 @@ vimfx.addCommand({
   let fmt = "["+title+"]("+url+")"
   gClipboardHelper.copyString(fmt)
   vim.notify("Copied String: "+ fmt)
-});```
+});
+```
 
 ### Open new tab and focus Search Bar
 
