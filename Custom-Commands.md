@@ -18,7 +18,7 @@ Tip: Here’s a way to find how many built-in Firefox commands are implemented:
 [about:config]: http://kb.mozillazine.org/About:config
 [browser console]: https://developer.mozilla.org/en-US/docs/Tools/Browser_Console
 
-###Copy as markdown link
+### Copy as markdown link
 
 ```
 vimfx.addCommand({
