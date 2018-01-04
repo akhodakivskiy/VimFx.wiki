@@ -19,6 +19,7 @@ Tip: Here’s a way to find how many built-in Firefox commands are implemented:
 [browser console]: https://developer.mozilla.org/en-US/docs/Tools/Browser_Console
 
 ###Copy as markdown link
+
 ```
 vimfx.addCommand({
   name: 'copy_markdown',
