@@ -18,6 +18,20 @@ Tip: Here’s a way to find how many built-in Firefox commands are implemented:
 [about:config]: http://kb.mozillazine.org/About:config
 [browser console]: https://developer.mozilla.org/en-US/docs/Tools/Browser_Console
 
+###Copy as markdown link
+```
+vimfx.addCommand({
+  name: 'copy_markdown',
+  description: 'Copy as markdown link',
+  category: 'location',
+}, ({vim}) => {
+  let url = vim.window.gBrowser.selectedBrowser.currentURI.spec
+  let title = vim.window.gBrowser.selectedBrowser.contentTitle
+  let fmt = "["+title+"]("+url+")"
+  gClipboardHelper.copyString(fmt)
+  vim.notify("Copied String: "+ fmt)
+});```
+
 ### Open new tab and focus Search Bar
 
 ```js
