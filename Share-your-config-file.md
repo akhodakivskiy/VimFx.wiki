@@ -4,7 +4,6 @@ Feel free to share your [config file] here! It often helps looking at somebody e
 - [@erjoalgo’s config](https://github.com/erjoalgo/erjoalgo-vimfx-config/blob/master/VimFx-config%40vimfx.org/config.js)
 - [@azuwis’s config](https://github.com/azuwis/.vimfx/blob/master/config.js)
 - [thimsmith's config](https://sourceforge.net/u/thimsmith/dotfiles/ci/master/tree/vimfx/config.js) – GMail overrides
-- [@dupontjoy’s config](https://github.com/dupontjoy/userChromeJS/blob/master/Local/VimFx/config.js) (based on azuwis's config)
 - [@doy's config](https://github.com/doy/conf/blob/master/vimfx/config.js)
 - [@kizzx2's config](https://github.com/kizzx2/dotfiles/blob/master/.vimfx/config.js)
 - [@letientai299's config](https://github.com/letientai299/dotfiles/blob/master/config/vimfx)
