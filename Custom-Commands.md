@@ -74,7 +74,7 @@ vimfx.addCommand({
 })
 ```
 
-The above is equivalent to the Firefox default shortcut `<c-d>`.
+The above is equivalent to the Firefox default shortcut <kbd>C-d</kbd>.
 
 ### Search bookmarks / Search open tabs
 
@@ -186,7 +186,7 @@ vimfx.addCommand({
 })
 ```
 
-The above is equivalent to the Firefox default shortcut `<c-K>`. Alternatively, you can use the following to toggle the developer tools instead:
+The above is equivalent to the Firefox default shortcut <kbd>C-S-k</kbd>. Alternatively, you can use the following to toggle the developer tools instead:
 
 ```js
 vim.window.gDevToolsBrowser.toggleToolboxCommand(vim.window.gBrowser)
@@ -246,7 +246,7 @@ Tip: Add the following to [custom styling] to make it easier to work out which n
 
 ### Close tab and select previous/next tab
 
-Known as `d` and `D` in Vimperator.
+Known as <kbd>d</kbd> and <kbd>D</kbd> in Vimperator.
 
 ```js
 vimfx.addCommand({
