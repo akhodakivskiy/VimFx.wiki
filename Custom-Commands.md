@@ -283,7 +283,7 @@ vimfx.addCommand({
   order: commands.tab_close_to_end.order + 1,
 }, ({vim}) => {
   let {gBrowser} = vim.window
-  Array.slice(gBrowser.tabs, gBrowser._numPinnedTabs, gBrowser.selectedTab._tPos)
+  gBrowser.tabs.slice(gBrowser._numPinnedTabs, gBrowser.selectedTab._tPos)
     .forEach(tab => gBrowser.removeTab(tab))
 })
 ```
