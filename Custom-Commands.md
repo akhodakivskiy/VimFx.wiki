@@ -9,7 +9,7 @@ Tip: Here’s a way to find how many built-in Firefox commands are implemented:
 3. Run the following code:
 
    ```js
-   Array.map(document.querySelectorAll('command'), command => `${command.id}: ${command.getAttribute('oncommand')}`).join('\n')
+   Array.prototype.map.call(document.querySelectorAll('command'), command => `${command.id}: ${command.getAttribute('oncommand')}`).join('\n')
    ```
 
    That prints a list of command names and the code they use.
