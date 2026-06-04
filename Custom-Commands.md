@@ -434,3 +434,33 @@ vimfx.addCommand({
     return true;
 });
 ```
+
+### Unload tab
+
+```js
+vimfx.addCommand({
+  name: 'tab_unload',
+  description: 'Unload current tab',
+}, ({vim}) => {
+  let browser = vim.window.gBrowser;
+  let tabToDiscard = browser.selectedTab;
+  // must move off the tab for unloading to work
+  if (browser.tabs.length > 1)
+    browser.selectTabAtIndex(browser.tabs.indexOf(tabToDiscard)-1);
+  else
+    (vim.window.BrowserCommands?.openTab || /*fx<=125*/ vim.window.BrowserOpenTab)();
+  browser.discardBrowser(tabToDiscard, /*forceDiscard=*/true) || vim.notify('unloading failed');
+});
+vimfx.set('custom.mode.normal.tab_unload', 'gd');
+
+vimfx.addCommand({
+  name: 'tab_unload_other',
+  description: 'Unload other tabs',
+}, ({vim}) => {
+  let browser = vim.window.gBrowser;
+  for (let tab of browser.tabs)
+    if (!tab.selected)
+      browser.discardBrowser(tab, /*forceDiscard=*/true) || vim.notify('unloading failed');
+});
+vimfx.set('custom.mode.normal.tab_unload_other', 'gD');
+```
