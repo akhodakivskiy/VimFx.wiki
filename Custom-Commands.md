@@ -121,6 +121,32 @@ Here are some URLs you might find interesting (they should be self-explanatory):
 
 Like `about:` pages? Go to `about:about` to list them all!
 
+### Close search suggestions drop-down on google search
+
+tested 07-06-2026
+
+`config.js`:
+
+```js
+vimfx.addCommand({
+  name: 'close_google_search_suggestions',
+  description: 'Close Google search suggestions',
+}, ({vim}) => {
+  vimfx.send(vim, 'closeGoogleSearchSuggestions', null);
+});
+vimfx.set('custom.mode.normal.close_google_search_suggestions', 'q'); // <- adjust to your preferences
+```
+
+`frame.js`:
+
+```js
+vimfx.listen('closeGoogleSearchSuggestions', () => {
+  content.document.querySelector('textarea').focus();
+  content.document.dispatchEvent(new content.KeyboardEvent('keydown', {keyCode: 27, key: 'Escape', code: 27})); // as of 06-2026, google only reads the deprecated keyCode option
+  content.document.querySelector('textarea').blur();
+});
+```
+
 ### Increment/Decrement the last number in the URL
 
 ```js
