@@ -20,7 +20,7 @@ Tip: Here’s a way to find how many built-in Firefox commands are implemented:
 
 ### Copy as markdown link
 
-```
+```js
 vimfx.addCommand({
   name: 'copy_markdown',
   description: 'Copy as markdown link',
@@ -102,12 +102,18 @@ You may also want to read more about [handy location bar features].
 
 ### Open a specific URL
 
+> Note: (see [#990](https://github.com/akhodakivskiy/VimFx/issues/990)) that's an internal firefox api, and since mozilla dropped legacy extensions they have started reworking a lot of api methods while at the same time removing the documentation about internals from https://developer.mozilla.org. The best ""documentation"" is https://searchfox.org, which lets you search in the firefox source code and find examples on how apis are used in the codebase.
+
 ```js
 vimfx.addCommand({
   name: 'goto_downloads',
   description: 'Downloads',
 }, ({vim}) => {
-  vim.window.gBrowser.loadURI('about:downloads')
+  vim.window.gBrowser.loadURI(
+    Services.io.newURI('about:downloads'), {
+      triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
+    }
+  )
 })
 ```
 
@@ -164,7 +170,11 @@ vimfx.addCommand({
   if (newUrl === url) {
     vim.notify('Cannot increment/decrement URL')
   } else {
-    vim.window.gBrowser.loadURI(newUrl)
+    vim.window.gBrowser.loadURI(
+      Services.io.newURI(newUrl), {
+        triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
+      }
+    )
   }
 })
 vimfx.addCommand({
@@ -174,6 +184,20 @@ vimfx.addCommand({
   order: commands.go_increment.order + 1,
 }, ({vim, count = 1}) => {
   commands.go_increment.run({vim, count: -count})
+})
+```
+
+### Open any page in reader mode (doesn't guarantee it works, tho)
+
+```js
+vimfx.addCommand({
+  name: 'reader_mode',
+  description: 'opens reader mode unconditionally',
+}, ({vim}) => {
+  let url = 'about:reader?url=' + vim.window.gBrowser.selectedBrowser.currentURI.spec
+  vim.window.gBrowser.loadURI(Services.io.newURI(url), {
+    triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
+  });
 })
 ```
 
